@@ -1,73 +1,72 @@
-# Welcome to your Lovable project
 
-## Project info
+# AI Chatbot
 
-**URL**: https://lovable.dev/projects/5fc01aae-dde5-4dde-bfd3-43097163cf9e
+A clean, minimal AI chatbot application powered by OpenAI's GPT models. This application provides a simple and elegant interface to interact with an AI assistant.
 
-## How can I edit this code?
+## Features
 
-There are several ways of editing your application.
+- Clean and minimal user interface
+- Text input with send button
+- Chat bubbles showing user and AI messages
+- Loading indicator while waiting for AI responses
+- Message history that persists during the session
+- Local storage for API key
 
-**Use Lovable**
+## Getting Started
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/5fc01aae-dde5-4dde-bfd3-43097163cf9e) and start prompting.
+These instructions will get your copy of the project up and running on your local machine.
 
-Changes made via Lovable will be committed automatically to this repo.
+### Prerequisites
 
-**Use your preferred IDE**
+- Node.js (v14 or newer)
+- npm or yarn
+- An OpenAI API key (get one at [https://platform.openai.com/account/api-keys](https://platform.openai.com/account/api-keys))
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+### Installation
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+1. Clone the repository
 
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+```bash
+git clone <your-repo-url>
+cd ai-chatbot
 ```
 
-**Edit a file directly in GitHub**
+2. Install dependencies
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+```bash
+npm install
+# or
+yarn install
+```
 
-**Use GitHub Codespaces**
+3. Start the development server
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+```bash
+npm run dev
+# or
+yarn dev
+```
 
-## What technologies are used for this project?
+4. Open your browser and navigate to `http://localhost:8080`
 
-This project is built with:
+### Using the Application
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+1. Enter your OpenAI API key in the configuration section at the top
+2. Click "Save" to store your API key locally
+3. Type your message in the input box and press Enter or click the Send button
+4. Wait for the AI to respond
 
-## How can I deploy this project?
+## Security Note
 
-Simply open [Lovable](https://lovable.dev/projects/5fc01aae-dde5-4dde-bfd3-43097163cf9e) and click on Share -> Publish.
+Your OpenAI API key is stored locally in your browser's localStorage and is never sent to our servers. It's used only for making direct API calls to OpenAI from your browser.
 
-## Can I connect a custom domain to my Lovable project?
+## Built With
 
-Yes, you can!
+- [React](https://reactjs.org/)
+- [TypeScript](https://www.typescriptlang.org/)
+- [Tailwind CSS](https://tailwindcss.com/)
+- [OpenAI API](https://platform.openai.com/)
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+## License
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+This project is licensed under the MIT License.
