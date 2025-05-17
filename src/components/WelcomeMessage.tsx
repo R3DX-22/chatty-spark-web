@@ -8,7 +8,7 @@ const WelcomeMessage: React.FC = () => {
       <div className="mb-6">
         <Logo size={80} />
       </div>
-      <h1 className="text-2xl font-bold mb-4 dark:text-white">Hello, I am College Major Project AI</h1>
+      <h1 className="text-2xl font-bold mb-4 dark:text-white">Hello, I am SAGE AI</h1>
       <p className="text-gray-600 dark:text-gray-300 mb-6 max-w-md">
         How can I assist you today?
       </p>

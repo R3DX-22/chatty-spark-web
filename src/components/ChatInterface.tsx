@@ -49,10 +49,7 @@ const ChatInterface: React.FC = () => {
     <div className="flex flex-col h-screen bg-chatbot-background dark:bg-gray-900 transition-colors">
       <header className="p-4 border-b bg-white dark:bg-gray-800 dark:border-gray-700 transition-colors">
         <div className="flex justify-between items-center max-w-4xl mx-auto">
-          <div className="flex items-center gap-2">
-            <Logo />
-            <h1 className="text-xl font-bold text-center dark:text-white">SAGE AI</h1>
-          </div>
+          <Logo />
           <Button 
             variant="ghost" 
             size="icon" 
