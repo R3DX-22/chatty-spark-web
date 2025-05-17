@@ -23,7 +23,7 @@ const ChatInput: React.FC<ChatInputProps> = ({ onSendMessage, disabled }) => {
     <form onSubmit={handleSubmit} className="flex items-end gap-2">
       <div className="flex-1 relative">
         <textarea
-          className="w-full resize-none border rounded-lg px-4 py-3 pr-12 focus:outline-none focus:ring-2 focus:ring-chatbot-accent min-h-[60px] max-h-[200px]"
+          className="w-full resize-none border rounded-lg px-4 py-3 pr-12 focus:outline-none focus:ring-2 focus:ring-chatbot-accent min-h-[60px] max-h-[200px] dark:bg-gray-700 dark:border-gray-600 dark:text-white"
           placeholder="Type a message..."
           value={input}
           onChange={(e) => setInput(e.target.value)}

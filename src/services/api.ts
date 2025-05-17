@@ -2,21 +2,18 @@
 import { Message } from '@/components/ChatMessage';
 import { toast } from "sonner";
 
-const API_URL = 'https://api.openai.com/v1/chat/completions';
+const API_URL = '/api/chat'; // Changed to point to our backend endpoint
 
 export const getChatCompletion = async (
-  messages: Message[], 
-  apiKey: string
+  messages: Message[]
 ): Promise<Message> => {
   try {
     const response = await fetch(API_URL, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${apiKey}`
       },
       body: JSON.stringify({
-        model: 'gpt-4o-mini',
         messages: messages,
       })
     });
@@ -27,7 +24,7 @@ export const getChatCompletion = async (
     }
 
     const data = await response.json();
-    return data.choices[0].message;
+    return data.message;
   } catch (error) {
     toast.error(error instanceof Error ? error.message : 'An error occurred');
     console.error('API Error:', error);

@@ -22,8 +22,8 @@ const ChatMessage: React.FC<ChatMessageProps> = ({ message }) => {
       <div className={cn(
         "max-w-[80%] px-4 py-3 rounded-2xl",
         isUser 
-          ? "bg-chatbot-user text-gray-800 rounded-tr-none" 
-          : "bg-chatbot-assistant text-gray-800 rounded-tl-none"
+          ? "bg-chatbot-user text-gray-800 dark:bg-blue-600 dark:text-white rounded-tr-none" 
+          : "bg-chatbot-assistant text-gray-800 dark:bg-gray-700 dark:text-white rounded-tl-none"
       )}>
         <p className="whitespace-pre-wrap break-words">{message.content}</p>
       </div>
