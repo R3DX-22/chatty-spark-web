@@ -2,12 +2,14 @@
 import { Message } from '@/components/ChatMessage';
 import { toast } from "sonner";
 
-const API_URL = 'http://localhost:3001/api/chat'; // Backend API URL
+// Dynamic API URL: use relative URL in production, localhost in development
+const API_URL = import.meta.env.PROD ? '/api/chat' : 'http://localhost:3001/api/chat';
 
 export const getChatCompletion = async (
   messages: Message[]
 ): Promise<Message> => {
   try {
+    console.log('Making API request to:', API_URL);
     const response = await fetch(API_URL, {
       method: 'POST',
       headers: {

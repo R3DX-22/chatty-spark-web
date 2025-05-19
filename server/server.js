@@ -9,7 +9,10 @@ const app = express();
 const PORT = process.env.PORT || 3001;
 
 // Middleware
-app.use(cors());
+app.use(cors({
+  origin: ['http://localhost:5173', 'http://localhost:3000', 'https://5fc01aae-dde5-4dde-bfd3-43097163cf9e.lovableproject.com'],
+  credentials: true
+}));
 app.use(express.json());
 
 // Initialize OpenAI with API key from environment variable
@@ -21,6 +24,7 @@ const openai = new OpenAI({
 app.post('/api/chat', async (req, res) => {
   try {
     const { messages } = req.body;
+    console.log('Received chat request with messages:', messages.length);
 
     if (!messages || !Array.isArray(messages)) {
       return res.status(400).json({ error: { message: 'Missing or invalid messages array' } });
@@ -35,6 +39,8 @@ app.post('/api/chat', async (req, res) => {
       temperature: 0.7,
     });
 
+    console.log('OpenAI API response received');
+    
     const assistantMessage = {
       role: 'assistant',
       content: response.choices[0].message.content
