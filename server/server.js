@@ -20,6 +20,11 @@ const openai = new OpenAI({
   apiKey: process.env.OPENAI_API_KEY,
 });
 
+// API health check endpoint
+app.get('/api/health', (req, res) => {
+  res.json({ status: 'ok' });
+});
+
 // Chat completion endpoint
 app.post('/api/chat', async (req, res) => {
   try {
@@ -30,25 +35,38 @@ app.post('/api/chat', async (req, res) => {
       return res.status(400).json({ error: { message: 'Missing or invalid messages array' } });
     }
 
-    const response = await openai.chat.completions.create({
-      model: "gpt-4o",
-      messages: messages.map(msg => ({
-        role: msg.role,
-        content: msg.content
-      })),
-      temperature: 0.7,
-    });
+    if (!process.env.OPENAI_API_KEY) {
+      return res.status(500).json({ error: { message: 'OpenAI API key is missing. Please add it to the .env file.' } });
+    }
 
-    console.log('OpenAI API response received');
-    
-    const assistantMessage = {
-      role: 'assistant',
-      content: response.choices[0].message.content
-    };
+    try {
+      const response = await openai.chat.completions.create({
+        model: "gpt-4o",
+        messages: messages.map(msg => ({
+          role: msg.role,
+          content: msg.content
+        })),
+        temperature: 0.7,
+      });
 
-    return res.json({ message: assistantMessage });
+      console.log('OpenAI API response received');
+      
+      const assistantMessage = {
+        role: 'assistant',
+        content: response.choices[0].message.content
+      };
+
+      return res.json({ message: assistantMessage });
+    } catch (openaiError) {
+      console.error('OpenAI API Error:', openaiError);
+      return res.status(500).json({ 
+        error: { 
+          message: openaiError.message || 'Error communicating with OpenAI API' 
+        } 
+      });
+    }
   } catch (error) {
-    console.error('OpenAI API Error:', error);
+    console.error('Server Error:', error);
     return res.status(500).json({ 
       error: { 
         message: error.message || 'An error occurred while processing your request' 

@@ -21,8 +21,17 @@ export const getChatCompletion = async (
     });
 
     if (!response.ok) {
-      const errorData = await response.json();
-      throw new Error(errorData.error?.message || 'Failed to get response from AI');
+      let errorMessage = 'Failed to get response from AI';
+      try {
+        const errorData = await response.json();
+        errorMessage = errorData.error?.message || errorMessage;
+      } catch (e) {
+        // If response is not JSON, try to get text
+        const errorText = await response.text();
+        console.error('Non-JSON error response:', errorText.substring(0, 200) + '...');
+        errorMessage = `Server error (${response.status})`;
+      }
+      throw new Error(errorMessage);
     }
 
     const data = await response.json();
