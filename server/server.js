@@ -2,8 +2,8 @@
 require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
-const { OpenAI } = require('openai');
 const path = require('path');
+const fetch = require('node-fetch');
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -15,17 +15,12 @@ app.use(cors({
 }));
 app.use(express.json());
 
-// Initialize OpenAI with API key from environment variable
-const openai = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY,
-});
-
 // API health check endpoint
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok' });
 });
 
-// Chat completion endpoint
+// Chat completion endpoint using HuggingFace Inference API (free tier)
 app.post('/api/chat', async (req, res) => {
   try {
     const { messages } = req.body;
@@ -35,33 +30,52 @@ app.post('/api/chat', async (req, res) => {
       return res.status(400).json({ error: { message: 'Missing or invalid messages array' } });
     }
 
-    if (!process.env.OPENAI_API_KEY) {
-      return res.status(500).json({ error: { message: 'OpenAI API key is missing. Please add it to the .env file.' } });
-    }
+    // Convert OpenAI format messages to a single text prompt for HuggingFace
+    const prompt = messages.map(msg => {
+      const role = msg.role === 'user' ? 'Human: ' : msg.role === 'assistant' ? 'AI: ' : 'System: ';
+      return `${role}${msg.content}`;
+    }).join('\n') + '\nAI: ';
 
     try {
-      const response = await openai.chat.completions.create({
-        model: "gpt-4o",
-        messages: messages.map(msg => ({
-          role: msg.role,
-          content: msg.content
-        })),
-        temperature: 0.7,
+      // Use HuggingFace Inference API (free tier)
+      const response = await fetch('https://api-inference.huggingface.co/models/google/flan-t5-xxl', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          inputs: prompt,
+          parameters: {
+            max_new_tokens: 250,
+            temperature: 0.7,
+            return_full_text: false
+          }
+        })
       });
 
-      console.log('OpenAI API response received');
-      
+      if (!response.ok) {
+        let errorText = await response.text();
+        console.error('HuggingFace API Error:', errorText);
+        return res.status(response.status).json({ 
+          error: { message: `Error from AI service: ${response.statusText}` }
+        });
+      }
+
+      const data = await response.json();
+      console.log('AI response received:', data);
+
+      // HuggingFace returns generated text directly, not in OpenAI's format
       const assistantMessage = {
         role: 'assistant',
-        content: response.choices[0].message.content
+        content: Array.isArray(data) ? data[0].generated_text : data.generated_text || "I'm sorry, I couldn't generate a response."
       };
 
       return res.json({ message: assistantMessage });
-    } catch (openaiError) {
-      console.error('OpenAI API Error:', openaiError);
+    } catch (apiError) {
+      console.error('AI API Error:', apiError);
       return res.status(500).json({ 
         error: { 
-          message: openaiError.message || 'Error communicating with OpenAI API' 
+          message: apiError.message || 'Error communicating with AI API' 
         } 
       });
     }
